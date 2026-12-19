@@ -1,13 +1,16 @@
 # Changelog
 
-## [Unreleased]
+## [4.0.0] — 2026-12-19
+### Breaking
+- **Requires Python 3.11 or newer** (was 3.10). On Python 3.10, installing this version fails; stay on v3.4.0 until you can upgrade Python
+
 ### Changed
 - `pyproject.toml` is the single list of dependencies. `anthropic` (used by the orchestrator, RAG pipeline and DR/anomaly scripts) is now a core dependency; `requirements.txt` just installs the package
-- Requires Python 3.11 or newer (was 3.10), matching what CI tests
 - CI tests Python 3.11–3.14 and lints with ruff (syntax errors and pyflakes); GitHub Actions are pinned to commit SHAs
 - Skill examples read the PPDM password from `PPDM_PASSWORD` instead of a hard-coded sample password
 
 ### Fixed
+- A plain install of the package was missing `anthropic`, so the orchestrator, RAG pipeline and DR/anomaly scripts failed on import
 - Unused imports and placeholder-less f-strings (found by ruff)
 
 ### Added
