@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+### Changed
+- `pyproject.toml` is the single list of dependencies. `anthropic` (used by the orchestrator, RAG pipeline and DR/anomaly scripts) is now a core dependency; `requirements.txt` just installs the package
+- Requires Python 3.11 or newer (was 3.10), matching what CI tests
+- CI tests Python 3.11–3.14 and lints with ruff (syntax errors and pyflakes); GitHub Actions are pinned to commit SHAs
+- Skill examples read the PPDM password from `PPDM_PASSWORD` instead of a hard-coded sample password
+
+### Fixed
+- Unused imports and placeholder-less f-strings (found by ruff)
+
+### Added
+- `SECURITY.md`: report vulnerabilities privately through GitHub
+
 ## [3.4.0] — 2026-11-10
 ### Changed
 - AI features move to the current Claude models: **Claude Opus 5.5** (`claude-opus-5-5`) for `backupctl ask`, `backupctl generate`, `/networker-ask`, `/dr-orchestrate`, `/dr-plan` and the two subagents, and **Claude Haiku 5.5** (`claude-haiku-5-5`) for `/anomaly-report` and the skill validation runner

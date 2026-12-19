@@ -321,7 +321,7 @@ def main():
             sys.exit(f"ERROR: No tests found in category '{args.category}'")
 
     print(f"Running: {len(tests)} test(s)")
-    print(f"Caching: enabled — SKILL.md cached after first request (≈1/10th token rate)\n")
+    print("Caching: enabled — SKILL.md cached after first request (≈1/10th token rate)\n")
 
     # ── Group by category for display ───────────────────────────────────────
     current_category = None

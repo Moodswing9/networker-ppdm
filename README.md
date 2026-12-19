@@ -225,7 +225,7 @@ Once installed, you get:
 
 The restore wizards ask for explicit confirmation before restoring to the original location, and `/restore-monitor` asks before canceling a restore.
 
-> **Requirements:** [Claude Code](https://claude.com/claude-code) 1.0.33+. Python 3.10+ on the machine running the slash commands (for the underlying scripts).
+> **Requirements:** [Claude Code](https://claude.com/claude-code) 1.0.33+. Python 3.11+ on the machine running the slash commands (for the underlying scripts).
 
 ### Coverage
 

@@ -41,7 +41,7 @@ def main() -> int:
     non_compliant = [a for a in assets if a.get("complianceStatus") != "IN_COMPLIANCE"]
     unprotected   = [a for a in assets if not a.get("protectionPolicyName")]
 
-    print(f"\nSLA Compliance Report")
+    print("\nSLA Compliance Report")
     print(f"{'─' * 60}")
     print(f"  Total assets    : {len(assets)}")
     print(f"  In compliance   : {len(compliant)}")

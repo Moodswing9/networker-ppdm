@@ -295,7 +295,7 @@ def get_failed_activities(token):
     r.raise_for_status()
     return r.json().get("content", [])
 
-token = get_token("admin", "Password123!")
+token = get_token("admin", os.environ["PPDM_PASSWORD"])  # needs: import os
 for job in get_failed_activities(token):
     print(job["id"], job["name"], job["startTime"])
 ```
@@ -304,7 +304,7 @@ for job in get_failed_activities(token):
 
 ```powershell
 $base = "https://<ppdm>:8443/api/v2"
-$creds = @{ username = "admin"; password = "Password123!" } | ConvertTo-Json
+$creds = @{ username = "admin"; password = $env:PPDM_PASSWORD } | ConvertTo-Json
 
 $token = (Invoke-RestMethod "$base/login" -Method POST `
           -Body $creds -ContentType "application/json" `
@@ -1545,7 +1545,7 @@ class PPDMClient:
 
 # Usage example
 if __name__ == "__main__":
-    ppdm = PPDMClient("ppdm.corp.local", "admin", "Password123!")
+    ppdm = PPDMClient("ppdm.corp.local", "admin", os.environ["PPDM_PASSWORD"])  # needs: import os
 
     print("=== Storage Systems ===")
     for s in ppdm.list_storage_systems():
