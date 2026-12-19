@@ -1,7 +1,6 @@
 """Shared fixtures for unit tests."""
 
 import pytest
-import responses as resp_mock
 
 from ppdm.client  import PPDMClient
 from networker.client import NWClient

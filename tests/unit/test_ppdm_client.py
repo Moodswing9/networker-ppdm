@@ -2,7 +2,6 @@
 
 import pytest
 import responses
-import requests
 
 from ppdm.client import PPDMClient
 from tests.unit.conftest import PPDM_HOST, PPDM_BASE, FAKE_TOKEN
